@@ -7,54 +7,276 @@
 <meta name="description" content="Security research. Open source contributions.">
 <meta http-equiv="onion-location" content="http://staatsratuq3hna6biovcvv2uevyrb2g2vasdqq722eqm74glshr34ad.onion">
 <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
 body {
   font-family: "Courier New", monospace;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-  line-height: 1.6;
-  color: #111;
-  background: #fff;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: #000;
+  background: #f9f9f9;
+  min-height: 100vh;
 }
-a { color: inherit; }
-header {
+
+a { color: inherit; text-decoration: underline; }
+
+.site-wrapper {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.site-head {
   display: flex;
   align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-bottom: 20px;
+  gap: 2.6rem;
+  padding: 1.8rem 0 0;
 }
-.die { font-size: 48px; line-height: 1; }
-nav a { margin-right: 12px; }
-hr { border: none; border-top: 1px solid #ccc; margin: 30px 0; }
-pre { overflow-x: auto; font-size: 9px; line-height: 1; margin: 20px 0; }
-img { max-width: 100%; height: auto; display: block; margin: 15px 0; }
-h1, h2, h3 { margin: 20px 0 10px; }
-p { margin: 10px 0; }
+
+.die-wrap {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  cursor: pointer;
+}
+
+.die-rotator {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  border-radius: 22%;
+}
+
+.dot {
+  position: absolute;
+  width: 15%;
+  height: 15%;
+  border-radius: 50%;
+  background: #f9f9f9;
+  opacity: 0;
+}
+
+.pos-tl { top: 17.5%; left: 17.5%; }
+.pos-tr { top: 17.5%; right: 17.5%; }
+.pos-bl { bottom: 17.5%; left: 17.5%; }
+.pos-br { bottom: 17.5%; right: 17.5%; }
+.pos-ml { top: 42.5%; left: 17.5%; }
+.pos-mr { top: 42.5%; right: 17.5%; }
+.dot-c { top: 42.5%; left: 42.5%; background: #8b0000; }
+
+.die-rotator.face-1 .dot-c { opacity: 1; }
+.die-rotator.face-2 .dot-a { opacity: 1; }
+.die-rotator.face-3 .dot-a,
+.die-rotator.face-3 .dot-c { opacity: 1; }
+.die-rotator.face-4 .dot-a,
+.die-rotator.face-4 .dot-b { opacity: 1; }
+.die-rotator.face-5 .dot-a,
+.die-rotator.face-5 .dot-b,
+.die-rotator.face-5 .dot-c { opacity: 1; }
+.die-rotator.face-6 .dot-a,
+.die-rotator.face-6 .dot-b,
+.die-rotator.face-6 .dot-m { opacity: 1; }
+
+.navigation { flex: 1; padding-top: 0.5rem; }
+
+.navigation ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 0.5rem 2.4rem;
+}
+
+.navigation a {
+  font-size: 0.98rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.page {
+  display: none;
+  padding-bottom: 2rem;
+}
+
+.page.active { display: block; }
+.page:not(#home) { padding-top: 4rem; }
+
+.page-head-logo {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  max-width: 100vw;
+  padding: 4rem 0 3rem;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.page-head-logo pre {
+  font-size: min(1.00vw, 15px);
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
+  margin: 0 auto;
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.page-head-description {
+  margin-left: 6.4rem;
+  color: #3a3a3a;
+  font-style: italic;
+  font-size: 0.98rem;
+  max-width: 660px;
+  margin-top: 2rem;
+}
+
+.section-title,
+.prose,
+.project-list,
+.contact-grid { margin-left: 6.4rem; }
+
+.section-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 1.6rem;
+}
+
+.prose {
+  color: #3a3a3a;
+  max-width: 680px;
+  margin-bottom: 1rem;
+}
+
+.prose strong { color: #000; }
+
+.project-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.project-item { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.project-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  width: max-content;
+}
+
+.project-desc {
+  font-size: 0.93rem;
+  color: #3a3a3a;
+  max-width: 660px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-top: 1.2rem;
+}
+
+.contact-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #3a3a3a;
+}
+
+.contact-group a { font-weight: 600; word-break: break-all; }
+
+.site-foot {
+  padding: 3rem 0 1rem;
+  font-size: 0.88rem;
+  color: #3a3a3a;
+}
+
+.footer-links {
+  margin-left: 6.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.7rem;
+}
+
+.image-portrait {
+  display: block;
+  margin: 1.5rem auto;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+
+.image {
+  display: block;
+  margin: 1.5rem auto;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .site-wrapper { padding: 0 1rem 3.5rem; }
+  .site-head { gap: 1.3rem; padding-top: 1.2rem; }
+  .die-wrap { width: 34px; height: 34px; }
+  .navigation ul { grid-template-columns: repeat(2, max-content); gap: 0.4rem 1.6rem; }
+  .navigation a { font-size: 0.86rem; }
+  .page:not(#home) { padding-top: 2.5rem; }
+  .page-head-logo { padding: 2.5rem 0 2rem; }
+  .page-head-logo pre { font-size: clamp(0.14rem, 0.95vw, 0.5rem); }
+  .page-head-description,
+  .section-title,
+  .prose,
+  .project-list,
+  .contact-grid,
+  .footer-links { margin-left: 3rem; }
+}
 </style>
 </head>
 <body>
 
-<header>
-  <span class="die">⚄</span>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#work">Work</a>
-    <a href="#projects">Projects</a>
-    <a href="#about">About</a>
-    <a href="#guides">Guides</a>
-    <a href="#nostos">Nostos</a>
-    <a href="#journal">Journal</a>
-    <a href="#os">OS</a>
-    <a href="#server">Server</a>
-    <a href="#gloma">Gloma</a>
-    <a href="#contact">Contact</a>
+<div class="site-wrapper">
+
+<header class="site-head">
+  <div class="die-wrap" aria-hidden="true">
+    <div class="die-rotator face-1">
+      <span class="dot dot-c"></span>
+      <span class="dot dot-a pos-tl"></span>
+      <span class="dot dot-a pos-br"></span>
+      <span class="dot dot-b pos-tr"></span>
+      <span class="dot dot-b pos-bl"></span>
+      <span class="dot dot-m pos-ml"></span>
+      <span class="dot dot-m pos-mr"></span>
+    </div>
+  </div>
+
+  <nav class="navigation">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#guides">Guides</a></li>
+      <li><a href="#nostos">Nostos</a></li>
+      <li><a href="#journal">Journal</a></li>
+      <li><a href="#os">OS</a></li>
+      <li><a href="#server">Server</a></li>
+      <li><a href="#gloma">Gloma-Chat</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </nav>
 </header>
 
-<hr>
-
-<section id="home">
+<main id="home" class="page active">
+  <div class="page-head-logo">
 <pre>
                                                                                     ██
                                                                                 ██████
@@ -86,215 +308,356 @@ p { margin: 10px 0; }
    ███ ███                                                                                                                                   ███████
                                                                                                                                                  ██
 </pre>
-<p><i>Always doing something I guess. Taking things apart and always having a few screws left over. I think that applies pretty well to my software skills, too.</i></p>
-</section>
+  </div>
+  <p class="page-head-description">
+    Always doing something I guess. Taking things apart and always having a few screws left over. I think that applies pretty well to my software skills, too.
+  </p>
+</main>
 
-<hr>
+<main id="work" class="page">
+  <h1 class="section-title">Selected Work</h1>
+  <ul class="project-list">
+    <li class="project-item">
+      <a class="project-name" href="https://github.com/Staatsrat/icmp_communication">icmp_communication</a>
+      <span class="project-desc">Covert communication channel over ICMP packet sizes. Instructions are encoded in the echo request length, no payload used.</span>
+    </li>
+    <li class="project-item">
+      <a class="project-name" href="https://github.com/Staatsrat/tor_keep">tor_keep</a>
+      <span class="project-desc">Tor connection monitoring and keep-alive utility.</span>
+    </li>
+    <li class="project-item">
+      <a class="project-name" href="https://github.com/Staatsrat/nostos">Nostos</a>
+      <span class="project-desc">A program I'm writing on my own (no AI) to learn C++, Python and web development.</span>
+    </li>
+  </ul>
+</main>
 
-<section id="work">
-<h2>Work</h2>
-<ul>
-  <li>
-    <a href="https://github.com/Staatsrat/icmp_communication">icmp_communication</a><br>
-    Covert communication channel over ICMP packet sizes. Instructions are encoded in the echo request length, no payload used.
-  </li>
-  <li>
-    <a href="https://github.com/Staatsrat/tor_keep">tor_keep</a><br>
-    Tor connection monitoring and keep-alive utility.
-  </li>
-  <li>
-    <a href="https://github.com/Staatsrat/nostos">Nostos</a><br>
-    A program I'm writing on my own (no AI) to learn C++, Python and web development.
-  </li>
-</ul>
-</section>
+<main id="projects" class="page">
+  <h1 class="section-title">Projects</h1>
+  <p class="prose">
+    Currently I am writing Nostos and learning about C2 and Trojans. Also I have started my own business which can be seen by looking at my commits on github. Also I really want to try TEMPEST.
+  </p>
+</main>
 
-<hr>
+<main id="about" class="page">
+  <h1 class="section-title">About me</h1>
+  <p class="page-head-description">Love pushing software and hardware to the limit and then making it even faster and more efficient.</p>
+  <p class="prose">
+    I'm <strong>STAATSRAT</strong>, some guy from somewhere in the world. I started around 3 years ago with my own homelab built on a Raspberry Pi 3 with one GB RAM. As expected, the Pi could not keep up with my projects for long. After that I decided to invest in a more powerful server with 32 GB of RAM, which I luckily bought before the AI RAM shortage. I paired it with a Ryzen 7 and an RTX 3060 12 GB VRAM, which was really nice to test some AI.
+  </p>
+  <p class="prose">
+    Then the cybersecurity aspect fascinated me more and more. So I got into that. Got on THM, then started looking at a lot of things differently. For example, I managed to get an RCE on my old printer, which really fired me up! After that I was kinda fascinated by the art of programs that do something and manage to do it in a way a system doesn't notice.
+  </p>
+  <p class="prose">
+    Now I am learning C++ and Python and I think learning by doing is the best thing to do. So I was writing the icmp communication tool and now Nostos. After that I want to learn about webhacking.
+  </p>
+  <p class="prose">
+    For all the people who asked: no, it is not my first git profile or pseudonym. I sadly had to delete my last GitHub because I messed up and leaked some personal information, so deleting it was the better option.
+  </p>
+</main>
 
-<section id="projects">
-<h2>Projects</h2>
-<p>
-  Currently I am writing Nostos and learning about C2 and Trojans. Also I have started my own business which can be seen by looking at my commits on github. Also I really want to try TEMPEST.
-</p>
-</section>
+<main id="guides" class="page">
+  <h1 class="section-title">Guides</h1>
+  <p class="page-head-description">Write-ups and practical guides.</p>
+  <ul class="project-list">
+    <li class="project-item">
+      <a class="project-name" href="Guide/golden_vm.md">Golden VM</a>
+      <span class="project-desc">A practical guide for creating an isolated Windows malware-analysis environment with Hyper-V.</span>
+    </li>
+  </ul>
+</main>
 
-<hr>
+<main id="nostos" class="page">
+  <h1 class="section-title">Nostos</h1>
+  <p class="prose">
+    <img src="butterfly.png" alt="Butterfly illustration" class="image">
+  </p>
+  <p class="prose">
+    Nostos is a program that executes the page source of whatever page you enter. Obviously, it should be a website that you own and where the page source code consists of a valid command. The program checks every 10 seconds whether the command on the page has changed. If so, the program executes the new command. If the command is the same as before, the program will just wait till the command changes. It also has a kill option so an administrator can kill Nostos using stop_nostos. What's still missing is persistence and the ability to control the sleep function.
+  </p>
+  <p class="prose">
+    V2 now uses an API to get the commands in a cleaner way. But it can also use the same API to upload the output. Currently only the code for POST and GET requests is implemented but they are not used.
+  </p>
+  <p class="prose">
+    See: <a href="https://github.com/Staatsrat/nostos">github.com/Staatsrat/nostos</a><br>
+    V2 works with a FastAPI and a dedicated controller.
+  </p>
+</main>
 
-<section id="about">
-<h2>About me</h2>
-<p>
-  I love pushing software and hardware to the limit and then making it even faster and more efficient.
-</p>
-<p>
-  I'm <b>STAATSRAT</b>, some guy from somewhere in the world. I started around 3 years ago with my own homelab built on a Raspberry Pi 3 with one GB RAM. As expected, the Pi could not keep up with my projects for long. After that I decided to invest in a more powerful server with 32 GB of RAM, which I luckily bought before the AI RAM shortage. I paired it with a Ryzen 7 and an RTX 3060 12 GB VRAM, which was really nice to test some AI.
-</p>
-<p>
-  Then the cybersecurity aspect fascinated me more and more. So I got into that. Got on THM, then started looking at a lot of things differently. For example, I managed to get an RCE on my old printer, which really fired me up! After that I was kinda fascinated by the art of programs that do something and manage to do it in a way a system doesn't notice.
-</p>
-<p>
-  Now I am learning C++ and Python and I think learning by doing is the best thing to do. So I was writing the icmp communication tool and now Nostos. After that I want to learn about webhacking.
-</p>
-<p>
-  For all the people who asked: no, it is not my first git profile or pseudonym. I sadly had to delete my last GitHub because I messed up and leaked some personal information, so deleting it was the better option.
-</p>
-</section>
+<main id="journal" class="page">
+  <h1 class="section-title">Journal</h1>
+  <p class="page-head-description">A small journal.</p>
 
-<hr>
+  <h3 class="section-title">October 7, 2026</h3>
+  <p class="prose">
+    Trying to get my staatsrat... .onion address, currently 447,808,251,134 possible addresses have been tried. It's crazy that I get a match for "staat" in a few seconds and with 4 more letters it gets to 32⁴ and it takes an estimated 2 days with GPU and CPU.
+  </p>
 
-<section id="guides">
-<h2>Guides</h2>
-<ul>
-  <li>
-    <a href="Guide/golden_vm.md">Golden VM</a><br>
-    A practical guide for creating an isolated Windows malware-analysis environment with Hyper-V.
-  </li>
-</ul>
-</section>
+  <h3 class="section-title">October 15, 2026</h3>
+  <p class="prose">
+    Today I added a kill function to Nostos so that an administrator can remotely terminate Nostos. Unfortunately, I still don't have a staatsrat .onion address.
+  </p>
 
-<hr>
+  <h3 class="section-title">October 16, 2026</h3>
+  <p class="prose">
+    I finally found a staatsrat .onion address, actually even two, but it really took forever.
+  </p>
 
-<section id="nostos">
-<h2>Nostos</h2>
-<img src="butterfly.png" alt="Butterfly illustration">
-<p>
-  Nostos is a program that executes the page source of whatever page you enter. Obviously, it should be a website that you own and where the page source code consists of a valid command. The program checks every 10 seconds whether the command on the page has changed. If so, the program executes the new command. If the command is the same as before, the program will just wait till the command changes. It also has a kill option so an administrator can kill Nostos using stop_nostos. What's still missing is persistence and the ability to control the sleep function.
-</p>
-<p>
-  V2 now uses an API to get the commands in a cleaner way. But it can also use the same API to upload the output. Currently only the code for POST and GET requests is implemented but they are not used.
-</p>
-<p>
-  See: <a href="https://github.com/Staatsrat/nostos">github.com/Staatsrat/nostos</a><br>
-  V2 works with a FastAPI and a dedicated controller.
-</p>
-</section>
+  <h3 class="section-title">October 22, 2026</h3>
+  <p class="prose">
+    I think I am going to build a honeypot to get some IPs of other servers trying to check out my honeypot.
+  </p>
 
-<hr>
+  <h3 class="section-title">October 23, 2026</h3>
+  <p class="prose">
+    I remembered my ISP doesn't give me an IPv4 address anymore, only IPv6, so I don't think the honeypot idea really works that well.
+  </p>
 
-<section id="journal">
-<h2>Journal</h2>
+  <h3 class="section-title">November 3, 2026</h3>
+  <p class="prose">Currently doing some other stuff :(.</p>
 
-<h3>October 7, 2026</h3>
-<p>
-  Trying to get my staatsrat... .onion address, currently 447,808,251,134 possible addresses have been tried. It's crazy that I get a match for "staat" in a few seconds and with 4 more letters it gets to 32⁴ and it takes an estimated 2 days with GPU and CPU.
-</p>
+  <h3 class="section-title">November 13, 2026</h3>
+  <p class="prose">
+    I created a backend for Nostos in C++. It adds a command as "com" to the FastAPI. But I think a web-based controller would be more useful; for me it is easier to write in C++. Now we have 3 stations: the PC with the controller, the backend API and Nostos. With more hops for a command there can be more mistakes, so I want to shrink the number of hops.
+  </p>
 
-<h3>October 15, 2026</h3>
-<p>
-  Today I added a kill function to Nostos so that an administrator can remotely terminate Nostos. Unfortunately, I still don't have a staatsrat .onion address.
-</p>
+  <h3 class="section-title">November 26, 2026</h3>
+  <p class="prose">
+    Now the Nostos implant takes the new entry and displays it. At first it sends some info like "0001"; there I want it to send a unique ID based on the system it is running on. It should get the new command from the FastAPI, which was placed there with the controller, then execute it and send the result. But we also need some kind of ID to know which output belongs to which command and to send commands to different Nostos implants if multiple are running at the same time. There are a lot of things to do; then we can also think about encryption and how it should be started. Currently it still prints output in the terminal which I will stop as soon as I am finished and have tested all functions.
+  </p>
+</main>
 
-<h3>October 16, 2026</h3>
-<p>
-  I finally found a staatsrat .onion address, actually even two, but it really took forever.
-</p>
+<main id="os" class="page">
+  <h1 class="section-title">Fedora</h1>
+  <p class="page-head-description">
+    My current daily driver is Fedora. Fedora kinda stopped my OS hopping phase. I don't really know why but it somehow is better than every other OS I have ever tried. But I can't make out what makes it better... It could be the customizability but also the great stability. And the fact that you can run Hyprland with no problems or any other UI like Plasma or GNOME. I am currently using Plasma because it is resource efficient and I like the modern look and the option to modify a lot of UI details like window transparency and window labels. I only once had the problem that I could not install VirtualBox because my kernel was too new. But I think that was the only problem I ever had.
+  </p>
 
-<h3>October 22, 2026</h3>
-<p>
-  I think I am going to build a honeypot to get some IPs of other servers trying to check out my honeypot.
-</p>
+  <h2 class="section-title">OpenBSD</h2>
+  <p class="page-head-description">
+    OpenBSD is one of my favorites for a secure server. It just feels organized and minimal. And I love the simple design. Which is the reason I use it a lot for server projects, like the one time I built a C program to chat securely on a private server using only the base configuration like SSH keyauth. The only non-included program was Tor for an anonymous connection, in order to make use of the "Only two remote holes in the default install, in a heck of a long time!" as is stated on the OpenBSD site.
+  </p>
 
-<h3>October 23, 2026</h3>
-<p>
-  I remembered my ISP doesn't give me an IPv4 address anymore, only IPv6, so I don't think the honeypot idea really works that well.
-</p>
+  <h2 class="section-title">Proxmox</h2>
+  <p class="page-head-description">
+    Proxmox is an OS designed for servers. It allows you to use multiple operating systems on one server and manage things like the console from a nice web interface. But you also get a visualization of things like CPU usage, RAM usage and storage usage. It is very nice to have every program in its own VM, like the image storing program Immich, but I am not sure whether I really like it. If you have any better option let me know. Anyway I currently have like 3 LXC containers: one for WireGuard (VPN), the second for website hosting Coolify and the third for Immich. I used LXC because it is very resource efficient and for one simple program it is easier than a whole Ubuntu server setup. But I still have to get used to the web UI and all the functions, particularly all the terminal commands.
+  </p>
 
-<h3>November 3, 2026</h3>
-<p>
-  Currently doing some other stuff :(.
-</p>
+  <h2 class="section-title">Ubuntu server</h2>
+  <p class="page-head-description">
+    I used Ubuntu server for most of my life and I really got used to it. Other than one incident where the server crashed due to a GPU/VRAM overload while running a large AI model, which badly corrupted the video output and cut the SSH connection, Ubuntu was always running fine for me.
+  </p>
 
-<h3>November 13, 2026</h3>
-<p>
-  I created a backend for Nostos in C++. It adds a command as "com" to the FastAPI. But I think a web-based controller would be more useful; for me it is easier to write in C++. Now we have 3 stations: the PC with the controller, the backend API and Nostos. With more hops for a command there can be more mistakes, so I want to shrink the number of hops.
-</p>
+  <h2 class="section-title">Windows</h2>
+  <p class="page-head-description">
+    I don't really use Windows as an operating system. It is only being used as a way to analyze malware and use Windows-only programs. Otherwise I feel it is hard to use for me since I work a lot in the terminal and the integration is just bad. Also I don't want Microsoft spying on me.
+  </p>
+</main>
 
-<h3>November 26, 2026</h3>
-<p>
-  Now the Nostos implant takes the new entry and displays it. At first it sends some info like "0001"; there I want it to send a unique ID based on the system it is running on. It should get the new command from the FastAPI, which was placed there with the controller, then execute it and send the result. But we also need some kind of ID to know which output belongs to which command and to send commands to different Nostos implants if multiple are running at the same time. There are a lot of things to do; then we can also think about encryption and how it should be started. Currently it still prints output in the terminal which I will stop as soon as I am finished and have tested all functions.
-</p>
-</section>
+<main id="server" class="page">
+  <h1 class="section-title">My Server</h1>
+  <p class="prose">
+    I currently have two servers: one for experiments like the stuff I have written in OS. The other one I am using for a business. For the one with Proxmox I used a very basic CPU, I think a Ryzen 3 3200G, and 16 GB of RAM. The other one uses a Ryzen 7 5700X3D and 32 GB of RAM.
+  </p>
 
-<hr>
+  <h2 class="section-title">AI</h2>
+  <p class="prose">
+    Some time ago I was also running some LLMs. I was running a 33B DeepSeek model with quantization. But the server also managed to run Wan2.2 14B for video generation. Therefore I used the server with a Ryzen 7 5700X3D, 32 GB of RAM and an NVIDIA RTX 3060 OC with 12 GB VRAM. I think it took 10–15 minutes for one video.
+  </p>
 
-<section id="os">
-<h2>Fedora</h2>
-<p>
-  My current daily driver is Fedora. Fedora kinda stopped my OS hopping phase. I don't really know why but it somehow is better than every other OS I have ever tried. But I can't make out what makes it better... It could be the customizability but also the great stability. And the fact that you can run Hyprland with no problems or any other UI like Plasma or GNOME. I am currently using Plasma because it is resource efficient and I like the modern look and the option to modify a lot of UI details like window transparency and window labels. I only once had the problem that I could not install VirtualBox because my kernel was too new. But I think that was the only problem I ever had.
-</p>
+  <h2 class="section-title">A picture of my two servers</h2>
+  <p class="prose">
+    <img src="server.jpg" alt="My two servers" class="image-portrait">
+  </p>
+</main>
 
-<h2>OpenBSD</h2>
-<p>
-  OpenBSD is one of my favorites for a secure server. It just feels organized and minimal. And I love the simple design. Which is the reason I use it a lot for server projects, like the one time I built a C program to chat securely on a private server using only the base configuration like SSH keyauth. The only non-included program was Tor for an anonymous connection, in order to make use of the "Only two remote holes in the default install, in a heck of a long time!" as is stated on the OpenBSD site.
-</p>
+<main id="gloma" class="page">
+  <h1 class="section-title">GLOMA-Chat</h1>
+  <p class="prose">
+    GLOMA is a secure and anonymous messaging program running on an OpenBSD server. The address is<br>
+    glomahb2qo7tsvgijo36qg45oc67lnglcmfljjxpdsaxpina25krx3yd.onion<br>
+    Log in via SSH with the username <code>gloma</code> on port 22 and the password is also <code>gloma</code>. Please accept the terms and select a name. If you want to keep your name you can send me an email to <a href="mailto:staat5rat@proton.me">staat5rat@proton.me</a> with your public SSH key, your selected name and a color of your choice.
+  </p>
+  <p class="prose">
+    Have fun. See the code: <a href="https://github.com/Staatsrat/gloma/">github.com/Staatsrat/gloma</a>.<br>
+    If you find a vulnerability in the code I am happy to hear from you :)
+  </p>
+  <p class="prose">
+    <img src="gloma.png" alt="GLOMA chat screenshot" class="image">
+  </p>
+</main>
 
-<h2>Proxmox</h2>
-<p>
-  Proxmox is an OS designed for servers. It allows you to use multiple operating systems on one server and manage things like the console from a nice web interface. But you also get a visualization of things like CPU usage, RAM usage and storage usage. It is very nice to have every program in its own VM, like the image storing program Immich, but I am not sure whether I really like it. If you have any better option let me know. Anyway I currently have like 3 LXC containers: one for WireGuard (VPN), the second for website hosting Coolify and the third for Immich. I used LXC because it is very resource efficient and for one simple program it is easier than a whole Ubuntu server setup. But I still have to get used to the web UI and all the functions, particularly all the terminal commands.
-</p>
+<main id="contact" class="page">
+  <h1 class="section-title">Contact</h1>
+  <p class="page-head-description">Reach out, email preferred.</p>
 
-<h2>Ubuntu server</h2>
-<p>
-  I used Ubuntu server for most of my life and I really got used to it. Other than one incident where the server crashed due to a GPU/VRAM overload while running a large AI model, which badly corrupted the video output and cut the SSH connection, Ubuntu was always running fine for me.
-</p>
+  <div class="contact-grid">
+    <div class="contact-group">
+      <span class="label">Email</span>
+      <a href="mailto:mail@staatsrat.me">mail@staatsrat.me</a>
+    </div>
+    <div class="contact-group">
+      <span class="label">Proton</span>
+      <a href="mailto:staat5rat@proton.me">staat5rat@proton.me</a>
+    </div>
+    <div class="contact-group">
+      <span class="label">Web</span>
+      <a href="https://staatsrat.me">staatsrat.me</a>
+    </div>
+    <div class="contact-group">
+      <span class="label">Onion</span>
+      <a href="http://staatsratuq3hna6biovcvv2uevyrb2g2vasdqq722eqm74glshr34ad.onion">staatsrat...34ad.onion</a>
+    </div>
+    <div class="contact-group">
+      <span class="label">GitHub</span>
+      <a href="https://github.com/staatsrat">github.com/staatsrat</a>
+    </div>
+    <div class="contact-group">
+      <span class="label">X</span>
+      <a href="https://x.com/staatsratx">x.com/staatsratx</a>
+    </div>
+    <div class="contact-group">
+      <span class="label">TikTok</span>
+      <a href="https://www.tiktok.com/@staatsrat">tiktok.com/@staatsrat</a>
+    </div>
+    <div class="contact-group">
+      <span class="label">Reddit</span>
+      <a href="https://www.reddit.com/user/staatsrat/">reddit.com/user/staatsrat</a>
+    </div>
+    <div class="contact-group">
+      <span class="label">YouTube</span>
+      <a href="https://www.youtube.com/@staatsrat">youtube.com/@staatsrat</a>
+    </div>
+  </div>
+</main>
 
-<h2>Windows</h2>
-<p>
-  I don't really use Windows as an operating system. It is only being used as a way to analyze malware and use Windows-only programs. Otherwise I feel it is hard to use for me since I work a lot in the terminal and the integration is just bad. Also I don't want Microsoft spying on me.
-</p>
-</section>
+<footer class="site-foot">
+  <div class="footer-links">
+    <a href="https://github.com/Staatsrat">GitHub</a>
+    <a href="https://x.com/staatsratx">X</a>
+    <a href="https://www.tiktok.com/@staatsrat">TikTok</a>
+    <a href="https://www.reddit.com/user/staatsrat/">Reddit</a>
+    <a href="https://www.youtube.com/@staatsrat">YouTube</a>
+    <a href="mailto:mail@staatsrat.me">Email</a>
+  </div>
+</footer>
 
-<hr>
+</div>
 
-<section id="server">
-<h2>My Server</h2>
-<p>
-  I currently have two servers: one for experiments like the stuff I have written in OS. The other one I am using for a business. For the one with Proxmox I used a very basic CPU, I think a Ryzen 3 3200G, and 16 GB of RAM. The other one uses a Ryzen 7 5700X3D and 32 GB of RAM.
-</p>
+<script>
+// routing
+function show(id) {
+  var pages = document.querySelectorAll('.page');
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].classList.toggle('active', pages[i].id === id);
+  }
+  document.querySelector('.site-foot').style.display = (id === 'home') ? '' : 'none';
+  window.scrollTo(0, 0);
+}
+function route() {
+  show((location.hash || '#home').slice(1));
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
 
-<h3>AI</h3>
-<p>
-  Some time ago I was also running some LLMs. I was running a 33B DeepSeek model with quantization. But the server also managed to run Wan2.2 14B for video generation. Therefore I used the server with a Ryzen 7 5700X3D, 32 GB of RAM and an NVIDIA RTX 3060 OC with 12 GB VRAM. I think it took 10–15 minutes for one video.
-</p>
+<script>
+// spinning die on hover
+(function () {
+  var dieWrap = document.querySelector('.die-wrap');
+  var rotator = document.querySelector('.die-rotator');
+  if (!dieWrap || !rotator) return;
 
-<h3>Picture of my two servers</h3>
-<img src="server.jpg" alt="My two servers">
-</section>
+  var VELOCITY = 720;
+  var SETTLE_MS = 1500;
+  var FACE_MS = 55;
 
-<hr>
+  var state = 'idle';
+  var rotation = 0;
+  var faceTimer = 0;
+  var lastTs = 0;
+  var loop = false;
+  var settleStart, settleStartRot, settleTargetRot;
 
-<section id="gloma">
-<h2>GLOMA-Chat</h2>
-<p>
-  GLOMA is a secure and anonymous messaging program running on an OpenBSD server. The address is
-  <br>
-  glomahb2qo7tsvgijo36qg45oc67lnglcmfljjxpdsaxpina25krx3yd.onion
-  <br>
-  Log in via SSH with the username <code>gloma</code> on port 22 and the password is also <code>gloma</code>. Please accept the terms and select a name. If you want to keep your name you can send me an email to <a href="mailto:staat5rat@proton.me">staat5rat@proton.me</a> with your public SSH key, your selected name and a color of your choice.
-</p>
-<p>
-  Have fun. See the code: <a href="https://github.com/Staatsrat/gloma/">github.com/Staatsrat/gloma</a>.<br>
-  If you find a vulnerability in the code I am happy to hear from you :)
-</p>
-<img src="gloma.png" alt="GLOMA chat screenshot">
-</section>
+  function rnd(n) { return 1 + Math.floor(Math.random() * n); }
 
-<hr>
+  function setFace(n) {
+    for (var i = 1; i <= 6; i++) rotator.classList.remove('face-' + i);
+    rotator.classList.add('face-' + n);
+  }
 
-<section id="contact">
-<h2>Contact</h2>
-<p>Email preferred.</p>
-<p>
-  Email: <a href="mailto:mail@staatsrat.me">mail@staatsrat.me</a><br>
-  Proton: <a href="mailto:staat5rat@proton.me">staat5rat@proton.me</a><br>
-  Web: <a href="https://staatsrat.me">staatsrat.me</a><br>
-  Onion: <a href="http://staatsratuq3hna6biovcvv2uevyrb2g2vasdqq722eqm74glshr34ad.onion">staatsratuq3...34ad.onion</a><br>
-  GitHub: <a href="https://github.com/staatsrat">github.com/staatsrat</a><br>
-  X: <a href="https://x.com/staatsratx">x.com/staatsratx</a><br>
-  TikTok: <a href="https://www.tiktok.com/@staatsrat">tiktok.com/@staatsrat</a><br>
-  Reddit: <a href="https://www.reddit.com/user/staatsrat/">reddit.com/user/staatsrat</a><br>
-  YouTube: <a href="https://www.youtube.com/@staatsrat">youtube.com/@staatsrat</a>
-</p>
-</section>
+  function startLoop() {
+    if (loop) return;
+    loop = true;
+    lastTs = 0;
+    requestAnimationFrame(tick);
+  }
+
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    var dt = (ts - lastTs) / 1000;
+    if (dt > 0.1) dt = 0.1;
+    lastTs = ts;
+
+    if (state === 'rolling') {
+      rotation += VELOCITY * dt;
+      rotator.style.transform = 'rotate(' + rotation + 'deg)';
+      faceTimer += dt * 1000;
+      if (faceTimer >= FACE_MS) {
+        faceTimer -= FACE_MS;
+        setFace(rnd(6));
+      }
+      requestAnimationFrame(tick);
+    } else if (state === 'settling') {
+      var t = (ts - settleStart) / SETTLE_MS;
+      if (t > 1) t = 1;
+      var eased = 1 - Math.pow(1 - t, 3);
+      rotation = settleStartRot + (settleTargetRot - settleStartRot) * eased;
+      rotator.style.transform = 'rotate(' + rotation + 'deg)';
+      faceTimer += dt * 1000;
+      if (faceTimer >= FACE_MS + t * 500 && t < 0.9) {
+        faceTimer = 0;
+        setFace(rnd(6));
+      }
+      if (t < 1) requestAnimationFrame(tick);
+      else {
+        state = 'idle';
+        loop = false;
+        setFace(rnd(6));
+      }
+    } else {
+      loop = false;
+    }
+  }
+
+  function startRoll() {
+    if (state === 'rolling') return;
+    state = 'rolling';
+    faceTimer = 0;
+    startLoop();
+  }
+
+  function startSettle() {
+    if (state === 'idle' || state === 'settling') return;
+    state = 'settling';
+    settleStart = performance.now();
+    settleStartRot = rotation;
+    var mod = ((rotation % 360) + 360) % 360;
+    var extra = 2 + Math.floor(Math.random() * 3);
+    settleTargetRot = rotation - mod + extra * 360;
+    faceTimer = 0;
+    startLoop();
+  }
+
+  dieWrap.addEventListener('mouseenter', startRoll);
+  dieWrap.addEventListener('mouseleave', startSettle);
+  dieWrap.addEventListener('touchstart', startRoll, { passive: true });
+  dieWrap.addEventListener('touchend', startSettle, { passive: true });
+  dieWrap.addEventListener('touchcancel', startSettle, { passive: true });
+
+  setFace(rnd(6));
+})();
+</script>
 
 </body>
 </html>
