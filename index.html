@@ -270,6 +270,19 @@
       font-size: 1.45rem;
     }
   }
+ .os-logo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  max-width: 700px;
+  margin-bottom: 2rem;
+}
+
+.os-logo img {
+  width: 100%;
+  height: auto;
+}
 </style>
 </head>
 <body>
@@ -448,10 +461,12 @@
 
   <h2>Windows</h2>
   <p>I dont realy use windows as an operating system. It is only being used as a way to ananyse maleware and use windows only pograms. Otherways I feel It is hard to use for me since I work a lot in the terminal and the integration is just bad. Also I dont wont Microslop spying on me.</p><br>
-  <img src="https://upload.wikimedia.org/wikipedia/en/8/83/OpenBSD_Logo_-_Cartoon_Puffy_with_textual_logo_below.svg" alt="OpenBSD Logo" width="300">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Fedora_logo_%282021%29.svg" alt="Fedora Logo" width="300">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Logo_Proxmox.svg" alt="Proxmox Logo" width="300">
-  <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Ubuntu_logo.svg" alt="Ubuntu Logo" width="300">
+  <div class="os-logo">
+    <img src="https://upload.wikimedia.org/wikipedia/en/8/83/OpenBSD_Logo_-_Cartoon_Puffy_with_textual_logo_below.svg" alt="OpenBSD Logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Fedora_logo_%282021%29.svg" alt="Fedora Logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Logo_Proxmox.svg" alt="Proxmox Logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Ubuntu_logo.svg" alt="Ubuntu Logo">
+  </div>
 </main>
 
 <main id="server" class="page">
