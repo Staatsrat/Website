@@ -321,6 +321,43 @@ body:has(:target) #home:not(:target) {
 [id] {
   scroll-margin-top: 1.5rem;
 }
+
+/* OPSEC Table of Contents: vertikal, Unterpunkte eingerückt */
+.toc-nav {
+  flex: none;
+  padding-top: 0;
+}
+
+.toc-nav ul,
+.toc-nav ul ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: none;
+}
+
+.toc-nav > ul {
+  gap: 1.1rem;
+}
+
+.toc-nav > ul > li > a {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.toc-nav ul ul {
+  padding-left: 1.6rem;
+  margin-top: 0.45rem;
+  gap: 0.35rem;
+}
+
+.toc-nav ul ul a {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
  
 </style>
 </head>
@@ -483,20 +520,24 @@ body:has(:target) #home:not(:target) {
 <main id="opsec" class="page">
   <h1>OPSEC</h1>
   <h2>Table of Contents</h2>
-  <nav>
+  <nav class="toc-nav">
     <ul>
-      <li><a href="#opsec/body">OPSEC</a></li>
-      <ul>
-        <li><a href="#opsec/what_tracks_you">What tracks you</a></li>
-        <li><a href="#opsec/data">Data</a></li>
-      </ul>
-      <li><a href="#opsec/emsec">EMSEC</a></li>
-      <ul>
-        <li><a href="#opsec/emsec/power">power</a></li>
-        <li><a href="#opsec/emsec/sound">sound</a></li>
-        <li><a href="#opsec/emsec/wifi">wifi</a></li>
-        <li><a href="#opsec/emsec/electricity">electricity</a></li>
-      </ul>
+      <li>
+        <a href="#opsec/body">OPSEC</a>
+        <ul>
+          <li><a href="#opsec/what_tracks_you">What tracks you</a></li>
+          <li><a href="#opsec/data">Data</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#opsec/emsec">EMSEC</a>
+        <ul>
+          <li><a href="#opsec/emsec/power">power</a></li>
+          <li><a href="#opsec/emsec/sound">sound</a></li>
+          <li><a href="#opsec/emsec/wifi">wifi</a></li>
+          <li><a href="#opsec/emsec/electricity">electricity</a></li>
+        </ul>
+      </li>
     </ul>
   </nav>
 
