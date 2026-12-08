@@ -104,7 +104,7 @@
     display: block;
   }
 
-  body:not(:has(.page:target)) #home {
+  body:not(:has(:target)) #home {
     display: block;
   }
 
@@ -314,7 +314,7 @@
   display: block;
 }
 
-body:has(.page:target, .page:has(:target)) #home {
+body:has(:target) #home:not(:target) {
   display: none;
 }
 
@@ -485,41 +485,41 @@ body:has(.page:target, .page:has(:target)) #home {
   <h2>Table of Contents</h2>
   <nav>
     <ul>
-      <li><a href="#opsec-body">OPSEC</a></li>
+      <li><a href="#opsec/body">OPSEC</a></li>
       <ul>
-        <li><a href="#opsec_what_tracks_you">What tracks you</a></li>
-        <li><a href="#opsec_data">Data</a></li>
+        <li><a href="#opsec/what_tracks_you">What tracks you</a></li>
+        <li><a href="#opsec/data">Data</a></li>
       </ul>
-      <li><a href="#emsec">EMSEC</a></li>
+      <li><a href="#opsec/emsec">EMSEC</a></li>
       <ul>
-        <li><a href="#emsec_power">power</a></li>
-        <li><a href="#emsec_sound">sound</a></li>
-        <li><a href="#emsec_wifi">wifi</a></li>
-        <li><a href="#emsec_electricity">electricity</a></li>
+        <li><a href="#opsec/emsec/power">power</a></li>
+        <li><a href="#opsec/emsec/sound">sound</a></li>
+        <li><a href="#opsec/emsec/wifi">wifi</a></li>
+        <li><a href="#opsec/emsec/electricity">electricity</a></li>
       </ul>
     </ul>
   </nav>
 
-  <h2 id="opsec-body">OPSEC</h2>
+  <h2 id="opsec/body">OPSEC</h2>
   <p>Here I will soon write something about opsec maxing</p>
 
-  <h2 id="opsec_what_tracks_you">What tracks you</h2>
+  <h2 id="opsec/what_tracks_you">What tracks you</h2>
   <p>Well a lot</p>
 
-  <h2 id="opsec_data">DATA</h2>
+  <h2 id="opsec/data">DATA</h2>
   <p>YES</p>
 
-  <h1 id="emsec">EMSEC</h1>
-  <h2 id="emsec_power">power</h2>
+  <h1 id="opsec/emsec">EMSEC</h1>
+  <h2 id="opsec/emsec/power">power</h2>
   <p>For your large scale privacy AI center.</p>
 
-  <h2 id="emsec_sound">sound</h2>
+  <h2 id="opsec/emsec/sound">sound</h2>
   <p>Listening to sound via vibrations.</p>
 
-  <h2 id="emsec_wifi">wifi</h2>
+  <h2 id="opsec/emsec/wifi">wifi</h2>
   <p>Knowing when your devices are on the Internet from way outside your apartment.</p>
 
-  <h2 id="emsec_electricity">electricity</h2>
+  <h2 id="opsec/emsec/electricity">electricity</h2>
   <p>Capturing your video output using the electro magnetic waves from your HDMI cable.</p>
 </main>
 
