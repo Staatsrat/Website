@@ -283,6 +283,26 @@
   width: 100%;
   height: auto;
 }
+ .toc {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.toc ul {
+  list-style: none;
+  margin-top: 0.35rem;
+  padding-left: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.toc a {
+  font-weight: 600;
+}
 </style>
 </head>
 <body>
@@ -441,42 +461,51 @@
   <h3>Cheers</h3>
 </main>
 
- <main id="opsec" class="page">
+<section id="opsec" class="page">
   <h1>OPSEC</h1>
   <h2>Table of Contents</h2>
-  <nav>
-  <ul>
-    <li><a href="#opsec">OPSEC</a></li><br>
+  <ul class="toc">
+    <li>
+      <a href="#opsec-section">OPSEC</a>
       <ul>
-        <li><a href="/opsec_what_tracks_you">What tracks you</a></li><br>
-        <li><a href="/opsec_data">Data</a></li><br>
+        <li><a href="#opsec_what_tracks_you">What tracks you</a></li>
+        <li><a href="#opsec_data">Data</a></li>
       </ul>
-    <li><a href="#emsec">EMSEC</a></li><br>
-       <ul>
-        <li><a href="/emsec_power">power</a></li><br>
-        <li><a href="/emsec_sound">sound</a></li><br>
-        <li><a href="/emsec_wifi">wifi</a></li><br>
-        <li><a href="/emsec_elctricity">electricity</a></li>
-       </ul>
+    </li>
+    <li>
+      <a href="#emsec">EMSEC</a>
+      <ul>
+        <li><a href="#emsec_power">Power</a></li>
+        <li><a href="#emsec_sound">Sound</a></li>
+        <li><a href="#emsec_wifi">Wi-Fi</a></li>
+        <li><a href="#emsec_electricity">Electricity</a></li>
+      </ul>
+    </li>
   </ul>
-</nav>
-  <h1 id="opsec">OPSEC</h1>
-  <p>Here I will soon write something about opsec maxing</p>
-  <h2 id="opsec_what_tracks_you">What taracks you</h2>
-  <p>Well a lot</p>
-  <h2 id="opsec_data">DATA</h2>
-  <p>YES</p>
-  
-  <h1 id="emsec">EMSEC</h1>
-  <h2 id="emsec_power">power</h2>
-  <p>For your large scalle privacy AI center.</p>
-  <h2 id="emsec_sound">sound</h2>
+
+  <h2 id="opsec-section">OPSEC</h2>
+  <p>Here I will soon write something about OPSEC maxing.</p>
+
+  <h3 id="opsec_what_tracks_you">What tracks you</h3>
+  <p>Well, a lot.</p>
+
+  <h3 id="opsec_data">Data</h3>
+  <p>YES.</p>
+
+  <h2 id="emsec">EMSEC</h2>
+
+  <h3 id="emsec_power">Power</h3>
+  <p>For your large-scale privacy AI center.</p>
+
+  <h3 id="emsec_sound">Sound</h3>
   <p>Listening to sound via vibrations.</p>
-  <h2 id="emsec_wifi">wifi</h2>
-  <p>Knowing when your devices are on the Internet from way outside your apartment.</p>
-  <h2 id="emsec_electricity">electricity</h2>
-  <p>Capturing your video output using the electro mangnetic waves from your HDMI cabel.</p>
-</main>
+
+  <h3 id="emsec_wifi">Wi-Fi</h3>
+  <p>Knowing when your devices are on the internet from way outside your apartment.</p>
+
+  <h3 id="emsec_electricity">Electricity</h3>
+  <p>Capturing your video output using the electromagnetic waves from your HDMI cable.</p>
+</section>
 
 <main id="os" class="page">
   <h2>OpenBSD</h2>
